@@ -1,0 +1,90 @@
+import java.util.*;
+public class BellmanFordAlgo {
+    static class Edge {
+        int src;
+        int dest;
+        int wgt;
+
+        public Edge(int s, int d, int w) { //constructor
+            this.src = s;
+            this.dest = d;
+            this.wgt = w;
+        }
+    }
+
+    static void createGraph(ArrayList<Edge> graph[]) {
+        for(int i=0; i<graph.length; i++) {
+            graph[i] = new ArrayList<>();
+        }
+        graph[0].add(new Edge(0, 1, 2));
+        graph[0].add(new Edge(0, 2, 4));
+
+        graph[1].add(new Edge(1, 2, -4));
+
+        graph[2].add(new Edge(2, 3, 2));
+
+        graph[3].add(new Edge(3, 4, 4));
+
+        graph[4].add(new Edge(4, 1, -1));
+
+    }
+
+    //For more simplification
+    static void createGraph2(ArrayList<Edge> graph) {
+        graph.add(new Edge(0, 1, 2));
+        graph.add(new Edge(0, 2, 4));
+        graph.add(new Edge(1, 2, -4));
+        graph.add(new Edge(2, 3, 2));
+        graph.add(new Edge(3, 4, 4));
+        graph.add(new Edge(4, 1, -1));
+    }
+
+    //public static void bellmanFord(ArrayList<Edge> graph[], int src) {
+    public static void bellmanFord(ArrayList<Edge> graph, int src, int V) {
+        // int dist[] = new int[graph.length];
+        // int dist[] = new int[graph.size()];
+        int dist[] = new int[V];
+        for(int i=0; i<dist.length; i++) {
+            if(i != src) {
+                dist[i] = Integer.MAX_VALUE;
+            }
+        }
+        // int V = graph.length;
+        // //O(V*E)
+        // //algo - O(V)
+        for(int i=0; i<V-1; i++) {
+            //edge -O(E)
+            // for(int j=0; j<graph.length; j++) { //all vertex ber kore anlam
+            //     for(int k=0; k<graph[j].size(); k++) { //ar protteck vertex er jonno edge pabo
+                    //Edge e = graph[j].get(k);
+                    
+                for(int j=0; j<graph.size(); j++) {
+                    Edge e = graph.get(j);
+                    ////u, v, wt
+                    int u = e.src;
+                    int v = e.dest;
+                    int wt = e.wgt;
+                    //relaxation
+                    if(dist[u] != Integer.MAX_VALUE && dist[u] + wt <dist[v]) {//dist[u] != Integer.MAX_VALUE-> eta likhlam bcz dist[u] + wt ekhane jodi infinity er songe kono integer add kori tahole seta java te negetive value te convert kore debe
+                        dist[v] = dist[u] + wt;
+                    }
+                }
+            }
+        //pritn
+        for(int i=0; i<dist.length; i++) {
+            System.out.print(dist[i] +" ");
+        }
+        System.out.println();
+    }
+    public static void main(String[] args) {
+        int V = 5;
+        //ArrayList<Edge> graph[] = new ArrayList[V];
+        //For more simplification -> only store the information of edges
+        //ArrayList<Edge> edges = new ArrayList<>();
+        //createGraph(graph);
+        ArrayList<Edge> graph = new ArrayList<>();
+        createGraph2(graph);
+        //bellmanFord(graph, 0);
+        bellmanFord(graph, 0, V);
+    }
+}

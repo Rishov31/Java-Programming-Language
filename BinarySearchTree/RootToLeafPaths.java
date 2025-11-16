@@ -1,0 +1,74 @@
+import java.util.*;
+
+public class RootToLeafPaths {
+
+    static class Node{
+        int data;
+        Node left;
+        Node right;
+
+        Node(int data) { //Constructor
+            this.data = data;
+        }
+    }  
+
+    
+    public static void inorder(Node root) {
+        if(root == null) {
+            return;
+        }
+        inorder(root.left);
+        System.out.print(root.data+" ");
+        inorder(root.right);
+    }
+
+    public static Node insert(Node root, int val) { // This func Amader BST er modhye node ke insert korbe ar return ak node type 
+        if(root == null){         //er value korbe which is nothing but root 
+            root = new Node(val);
+            return root;
+        }         
+        
+        if(root.data > val) {
+            //insert in left subtree
+            root.left = insert(root.left, val);   
+        } else {
+            //right subtree
+            root.right = insert(root.right, val);
+        }
+        return root;
+    }
+
+    public static void printPath(ArrayList<Integer> path) {
+        for(int i=0; i<path.size(); i++) {
+            System.out.print(path.get(i)+"->");
+        }
+        System.out.println("Null");
+    }
+    public static void printRoot2Leaf(Node root, ArrayList<Integer> path) {
+        if(root == null) {
+            return;
+        }
+
+        path.add(root.data);
+        if(root.left == null && root.right == null) {
+            printPath(path);
+        }
+        printRoot2Leaf(root.left, path);
+        printRoot2Leaf(root.right, path);
+        path.remove(path.size()-1);
+    }
+
+    public static void main(String[] args) {
+        int values[] = {8, 5, 3, 6, 10, 11, 14};
+        Node root = null;
+
+        for(int i=0; i<values.length; i++) {
+            root = insert(root, values[i]);
+        }
+
+        inorder(root);
+        System.out.println();
+
+        printRoot2Leaf(root, new ArrayList<>());
+    }
+}
